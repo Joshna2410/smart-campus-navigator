@@ -1,0 +1,495 @@
+import { PanoramaScene } from '../types/campus';
+import { resolveCampusMapImage, resolveLocationImage } from './imageManifest';
+
+/**
+ * Simulated panoramic views for the VIIT Smart Campus Navigator.
+ * Clearly labeled as SIMULATED / DEMO IMAGERY — not actual captured 360° photography
+ * of Vignan's Institute of Information Technology, Visakhapatnam.
+ */
+export const PANORAMA_SCENES: PanoramaScene[] = [
+  {
+    id: 'canteen-panorama',
+    buildingId: 'can',
+    title: 'Canteen',
+    locationTag: 'CAF · Wide Stitched Panorama',
+    subtitle: 'Annapoorna Cafeteria panoramic photograph',
+    description:
+      'Drag left or right to explore the stitched Canteen panorama at its original aspect ratio, zoom in to inspect details, or open fullscreen.',
+    imageUrl: '/panoramas/canteen.jpeg',
+    compassOrigin: 90,
+    simulatedNotice: 'Wide stitched campus panorama (/panoramas/canteen.jpeg, 1600×496 — horizontal pan view, not stretched to a spherical 360° image)',
+    initialYaw: 0,
+    initialPitch: 0,
+    hotspots: [],
+    viewerMode: 'horizontal-panorama',
+  },
+  {
+    id: 'g-foyer-panorama',
+    buildingId: 'g-foyer',
+    title: 'G Foyer',
+    locationTag: 'GFY · Wide Stitched Panorama · Path Pending',
+    subtitle: 'G Foyer panoramic photograph beside Seminar Halls',
+    description:
+      'Drag left or right to explore the stitched G Foyer panorama at its original aspect ratio. Note: walking route remains Path Pending until field GPS verification.',
+    imageUrl: '/panoramas/g-foyer.jpeg',
+    compassOrigin: 0,
+    simulatedNotice: 'Wide stitched campus panorama (/panoramas/g-foyer.jpeg, 1324×247 — horizontal pan view; walking path remains Path Pending)',
+    initialYaw: 0,
+    initialPitch: 0,
+    hotspots: [],
+    viewerMode: 'horizontal-panorama',
+  },
+  {
+    id: 'girls-hostel-panorama',
+    buildingId: 'hst-n',
+    title: 'Girls Hostel',
+    locationTag: 'LSH · Wide Stitched Panorama',
+    subtitle: 'Ladies Hostel panoramic photograph',
+    description:
+      'Drag left or right to explore the stitched Girls Hostel panorama at its original aspect ratio, zoom in to inspect details, or open fullscreen.',
+    imageUrl: '/panoramas/girls%20hostel.jpeg',
+    compassOrigin: 180,
+    simulatedNotice: 'Wide stitched campus panorama (/panoramas/girls%20hostel.jpeg, 1313×257 — horizontal pan view, not stretched to a spherical 360° image)',
+    initialYaw: 0,
+    initialPitch: 0,
+    hotspots: [],
+    viewerMode: 'horizontal-panorama',
+  },
+  {
+    id: 'library-panorama',
+    buildingId: 'lib',
+    title: 'Library',
+    locationTag: 'LIB · Wide Stitched Panorama',
+    subtitle: 'Central Library panoramic photograph',
+    description:
+      'Drag left or right to explore the stitched Central Library panorama at its original aspect ratio, zoom in to inspect details, or open fullscreen.',
+    imageUrl: '/panoramas/library.jpeg',
+    compassOrigin: 45,
+    simulatedNotice: 'Wide stitched campus panorama (/panoramas/library.jpeg, 1600×234 — horizontal pan view, not stretched to a spherical 360° image)',
+    initialYaw: 0,
+    initialPitch: 0,
+    hotspots: [],
+    viewerMode: 'horizontal-panorama',
+  },
+  {
+    id: 'main-gate-panorama',
+    buildingId: 'hst-s',
+    title: 'Main Gate',
+    locationTag: 'ENT · Wide Stitched Panorama',
+    subtitle: 'VIIT Main Entrance / Main Gate panoramic photograph',
+    description:
+      'Drag left or right to explore the stitched Main Gate panorama at its original aspect ratio, zoom in to inspect details, or open fullscreen.',
+    imageUrl: '/panoramas/main%20gate.jpeg',
+    compassOrigin: 0,
+    simulatedNotice: 'Wide stitched campus panorama (/panoramas/main%20gate.jpeg, 1600×239 — horizontal pan view, not stretched to a spherical 360° image)',
+    initialYaw: 0,
+    initialPitch: 0,
+    hotspots: [],
+    viewerMode: 'horizontal-panorama',
+  },
+  {
+    id: 'main-ground-panorama',
+    buildingId: 'aud',
+    title: 'Main Ground',
+    locationTag: 'GRD · Wide Stitched Panorama',
+    subtitle: 'VIIT Main Ground panoramic photograph',
+    description:
+      'Drag left or right to explore the stitched Main Ground panorama at its original aspect ratio, zoom in to inspect details, or open fullscreen.',
+    imageUrl: '/panoramas/main%20ground.jpeg',
+    compassOrigin: 90,
+    simulatedNotice: 'Wide stitched campus panorama (/panoramas/main%20ground.jpeg, 1599×499 — horizontal pan view, not stretched to a spherical 360° image)',
+    initialYaw: 0,
+    initialPitch: 0,
+    hotspots: [],
+    viewerMode: 'horizontal-panorama',
+  },
+  {
+    id: 'parking-area-panorama',
+    buildingId: 'parking-area',
+    title: 'Parking Area',
+    locationTag: 'PRK · Wide Stitched Panorama',
+    subtitle: 'Student vehicle parking area panoramic photograph',
+    description:
+      'Drag left or right to explore the stitched Parking Area panorama at its original aspect ratio, zoom in to inspect details, or open fullscreen.',
+    imageUrl: '/panoramas/parking%20area.jpeg',
+    compassOrigin: 270,
+    simulatedNotice: 'Wide stitched campus panorama (/panoramas/parking%20area.jpeg, 1294×249 — horizontal pan view, not stretched to a spherical 360° image)',
+    initialYaw: 0,
+    initialPitch: 0,
+    hotspots: [],
+    viewerMode: 'horizontal-panorama',
+  },
+  {
+    id: 'seminar-halls-panorama',
+    buildingId: 'hum',
+    title: 'Seminar Halls',
+    locationTag: 'SEM · Wide Stitched Panorama',
+    subtitle: 'VIIT Seminar Halls panoramic photograph',
+    description:
+      'Drag left or right to explore the stitched Seminar Halls panorama at its original aspect ratio, zoom in to inspect details, or open fullscreen.',
+    imageUrl: '/panoramas/seminar%20halls.jpeg',
+    compassOrigin: 135,
+    simulatedNotice: 'Wide stitched campus panorama (/panoramas/seminar%20halls.jpeg, 1600×253 — horizontal pan view, not stretched to a spherical 360° image)',
+    initialYaw: 0,
+    initialPitch: 0,
+    hotspots: [],
+    viewerMode: 'horizontal-panorama',
+  },
+  {
+    id: 'sagra-block-panorama',
+    buildingId: '',
+    title: 'Sagra Block',
+    locationTag: 'Panorama Only · Map Record Pending',
+    subtitle: 'Sagra Block panoramic photograph (GPS & route record pending)',
+    description:
+      'Drag left or right to explore the stitched Sagra Block panorama at its original aspect ratio. No map location record or GPS coordinate has been added for Sagra Block yet.',
+    imageUrl: '/panoramas/sagra%20block.jpeg',
+    compassOrigin: 0,
+    simulatedNotice: 'Wide stitched campus panorama (/panoramas/sagra%20block.jpeg, 1600×484 — no matching campusData.ts GPS record yet)',
+    initialYaw: 0,
+    initialPitch: 0,
+    hotspots: [],
+    viewerMode: 'horizontal-panorama',
+  },
+  {
+    id: 'quad-overview',
+    buildingId: 'adm',
+    title: 'VIIT Campus Overview (Simulated)',
+    locationTag: 'VIIT Main Block · Illustrative Vista',
+    subtitle: 'Simulated panoramic preview of the VIIT Smart Campus Navigator layout',
+    description:
+      'Drag left, right, up, and down to preview VIIT campus landmarks, tap interactive hotspots to inspect verified information, or launch walking directions.',
+    imageUrl: resolveCampusMapImage().src,
+    compassOrigin: 0,
+    simulatedNotice: 'Simulated panoramic preview · Local aerial overview (campus-map.png, not a genuine 360° capture; permission pending)',
+    initialYaw: 0,
+    initialPitch: 0,
+    hotspots: [
+      {
+        id: 'hs_ov_lib',
+        buildingId: 'lib',
+        xPercent: 50,
+        yPercent: 40,
+        label: 'Central Library',
+        hint: '2,220 sq. m. · 310+ seats · EZLIB',
+        kind: 'scene',
+        targetSceneId: 'library-atrium',
+      },
+      {
+        id: 'hs_ov_mcl',
+        buildingId: 'csl',
+        xPercent: 25,
+        yPercent: 47,
+        label: 'Mechanical & Civil Laboratories',
+        hint: 'Engineering workshops & labs',
+        kind: 'scene',
+        targetSceneId: 'cs-lab-interior',
+      },
+      {
+        id: 'hs_ov_dhb',
+        buildingId: 'eng',
+        xPercent: 31,
+        yPercent: 64,
+        label: 'Dharithri Block',
+        hint: 'Primary academic block',
+        kind: 'scene',
+        targetSceneId: 'engineering-plaza',
+      },
+      {
+        id: 'hs_ov_caf',
+        buildingId: 'can',
+        xPercent: 75,
+        yPercent: 56,
+        label: 'Cafeteria Zone (Annapoorna)',
+        hint: 'Meals, snacks & beverages',
+        kind: 'scene',
+        targetSceneId: 'commons-canteen',
+      },
+      {
+        id: 'hs_ov_sem',
+        buildingId: 'hum',
+        xPercent: 68,
+        yPercent: 36,
+        label: 'Seminar Halls',
+        hint: 'Guest lectures & symposia',
+        kind: 'building',
+      },
+    ],
+  },
+  {
+    id: 'library-atrium',
+    buildingId: 'lib',
+    title: 'Central Library Preview',
+    locationTag: 'LIB · Simulated Interior',
+    subtitle: 'Automated 2,220 sq. m. knowledge hub with 310+ seating capacity',
+    description:
+      'Simulated interior view representing VIIT\'s Central Library housing 60,357 volumes, 60 digital library systems, and 6,762+ e-journals.',
+    imageUrl: resolveLocationImage('lib').src,
+    compassOrigin: 45,
+    simulatedNotice: 'Simulated panoramic preview · Ordinary local VIIT photograph (library.jpg, not a genuine 360° capture; permission pending)',
+    initialYaw: -0.1,
+    initialPitch: 0,
+    hotspots: [
+      {
+        id: 'hs_lib_digital',
+        buildingId: 'lib',
+        xPercent: 44,
+        yPercent: 64,
+        label: 'Digital Library Section',
+        hint: '60 systems · 100 Mbps internet',
+        kind: 'facility',
+      },
+      {
+        id: 'hs_lib_ezlib',
+        buildingId: 'lib',
+        xPercent: 22,
+        yPercent: 52,
+        label: 'EZLIB Automated Help Desk',
+        hint: 'Barcode & Book Bank services',
+        kind: 'facility',
+      },
+      {
+        id: 'hs_lib_solar',
+        buildingId: 'phy',
+        xPercent: 78,
+        yPercent: 46,
+        label: 'Solar Park',
+        hint: 'Green energy initiative',
+        kind: 'building',
+      },
+      {
+        id: 'hs_lib_main',
+        buildingId: 'adm',
+        xPercent: 58,
+        yPercent: 32,
+        label: 'VIIT Main Block & Admin',
+        hint: 'Institutional landmark',
+        kind: 'building',
+      },
+    ],
+  },
+  {
+    id: 'cs-lab-interior',
+    buildingId: 'csl',
+    title: 'Mechanical & Civil Laboratories Preview',
+    locationTag: 'MCL · Simulated View',
+    subtitle: 'Dedicated campus engineering lab and workshop zone',
+    description:
+      'Simulated interior preview representing VIIT\'s practical engineering laboratories supporting hands-on coursework and research.',
+    imageUrl: resolveLocationImage('csl').src,
+    compassOrigin: 270,
+    simulatedNotice: 'Simulated panoramic preview · Ordinary local VIIT photograph (mechanical-civil-labs.PNG, not a genuine 360° capture; permission pending)',
+    initialYaw: 0.08,
+    initialPitch: 0.04,
+    hotspots: [
+      {
+        id: 'hs_mcl_info',
+        buildingId: 'csl',
+        xPercent: 32,
+        yPercent: 56,
+        label: 'Mechanical & Civil Lab Zone',
+        hint: 'Practical machinery & workshops',
+        kind: 'facility',
+      },
+      {
+        id: 'hs_mcl_dhb',
+        buildingId: 'eng',
+        xPercent: 80,
+        yPercent: 46,
+        label: 'Dharithri Block',
+        hint: 'Academic classrooms nearby',
+        kind: 'scene',
+        targetSceneId: 'engineering-plaza',
+      },
+      {
+        id: 'hs_mcl_lsh',
+        buildingId: 'hst-n',
+        xPercent: 18,
+        yPercent: 36,
+        label: 'Ladies Hostel',
+        hint: 'Secure residential accommodation',
+        kind: 'building',
+      },
+    ],
+  },
+  {
+    id: 'engineering-plaza',
+    buildingId: 'eng',
+    title: 'Dharithri Block Preview',
+    locationTag: 'DHB · Simulated Exterior',
+    subtitle: 'Primary VIIT academic block & ICT-enabled classroom hub',
+    description:
+      'Simulated exterior panorama representing Dharithri Block. Click hotspots to check verified details or return to the map for guided routes.',
+    imageUrl: resolveLocationImage('eng').src,
+    compassOrigin: 180,
+    simulatedNotice: 'Simulated panoramic preview · Ordinary local VIIT photograph (dharithri-block.jpeg, not a genuine 360° capture; permission pending)',
+    initialYaw: 0,
+    initialPitch: -0.05,
+    hotspots: [
+      {
+        id: 'hs_dhb_info',
+        buildingId: 'eng',
+        xPercent: 46,
+        yPercent: 40,
+        label: 'Dharithri Block',
+        hint: 'Engineering departments & classrooms',
+        kind: 'facility',
+      },
+      {
+        id: 'hs_dhb_lib',
+        buildingId: 'lib',
+        xPercent: 27,
+        yPercent: 52,
+        label: 'Central Library',
+        hint: 'Open 360° preview',
+        kind: 'scene',
+        targetSceneId: 'library-atrium',
+      },
+      {
+        id: 'hs_dhb_adm',
+        buildingId: 'adm',
+        xPercent: 72,
+        yPercent: 58,
+        label: 'Administrative Office',
+        hint: 'VIIT Main Block zone',
+        kind: 'building',
+      },
+    ],
+  },
+  {
+    id: 'commons-canteen',
+    buildingId: 'can',
+    title: 'Cafeteria Zone (Annapoorna) Preview',
+    locationTag: 'CAF · Simulated Interior',
+    subtitle: 'Annapoorna Cafeteria dining & refreshment space',
+    description:
+      'Simulated preview representing VIIT\'s Annapoorna Cafeteria serving hygienic meals, snacks, and beverages for students and faculty.',
+    imageUrl: resolveLocationImage('can').src,
+    compassOrigin: 90,
+    simulatedNotice: 'Simulated panoramic preview · Ordinary local VIIT photograph (canteen.jpeg, not a genuine 360° capture; permission pending)',
+    initialYaw: 0.05,
+    initialPitch: 0,
+    hotspots: [
+      {
+        id: 'hs_caf_info',
+        buildingId: 'can',
+        xPercent: 32,
+        yPercent: 54,
+        label: 'Annapoorna Cafeteria',
+        hint: 'Balanced meals & snacks',
+        kind: 'facility',
+      },
+      {
+        id: 'hs_caf_ent',
+        buildingId: 'hst-s',
+        xPercent: 74,
+        yPercent: 48,
+        label: 'Main Entrance',
+        hint: 'Primary campus entry',
+        kind: 'building',
+      },
+      {
+        id: 'hs_caf_dhb',
+        buildingId: 'eng',
+        xPercent: 58,
+        yPercent: 36,
+        label: 'Dharithri Block',
+        hint: 'Academic block view',
+        kind: 'scene',
+        targetSceneId: 'engineering-plaza',
+      },
+    ],
+  },
+  {
+    id: 'auditorium-plaza',
+    buildingId: 'hum',
+    title: 'Seminar Halls & VIIT Ground Preview',
+    locationTag: 'SEM / GRD · Simulated View',
+    subtitle: 'Campus venue zone for symposia, events & outdoor activities',
+    description:
+      'Simulated architectural view representing VIIT Seminar Halls and outdoor ground venues. Tap hotspots for details or route directions.',
+    imageUrl: resolveLocationImage('hum').src,
+    compassOrigin: 135,
+    simulatedNotice: 'Simulated panoramic preview · Ordinary local VIIT photograph (seminar-halls.jpg, not a genuine 360° capture; permission pending)',
+    initialYaw: 0,
+    initialPitch: 0,
+    hotspots: [
+      {
+        id: 'hs_sem_main',
+        buildingId: 'hum',
+        xPercent: 46,
+        yPercent: 48,
+        label: 'Seminar Halls',
+        hint: 'Lectures, symposia & training',
+        kind: 'building',
+      },
+      {
+        id: 'hs_sem_grd',
+        buildingId: 'aud',
+        xPercent: 76,
+        yPercent: 52,
+        label: 'VIIT Ground',
+        hint: 'Outdoor sports & events',
+        kind: 'building',
+      },
+      {
+        id: 'hs_sem_adm',
+        buildingId: 'adm',
+        xPercent: 22,
+        yPercent: 56,
+        label: 'VIIT Main Block',
+        hint: 'Administrative Office zone',
+        kind: 'building',
+      },
+    ],
+  },
+];
+
+/** Returns the primary horizontal stitched panorama for a given campus buildingId, if available */
+export function getPanoramaByBuildingId(buildingId: string): PanoramaScene | null {
+  if (!buildingId) return null;
+  return (
+    PANORAMA_SCENES.find(
+      (s) => s.viewerMode === 'horizontal-panorama' && s.buildingId === buildingId
+    ) ?? null
+  );
+}
+
+export interface UpcomingCampusFeature {
+  id: string;
+  title: string;
+  category: 'Panoramas' | 'Walking Paths' | 'Indoor Maps' | 'Location Data';
+  status: string;
+  description: string;
+}
+
+/**
+ * Editable list of campus experiences genuinely awaiting data/configuration.
+ * Never marks working locations as under construction or confuses pending paths with buildings.
+ */
+export const UPCOMING_CAMPUS_FEATURES: UpcomingCampusFeature[] = [
+  {
+    id: 'sagra-block-gps',
+    title: 'Sagra Block Map Pin & Route Data',
+    category: 'Location Data',
+    status: 'Awaiting GPS Survey',
+    description:
+      'Panorama is available above; building GPS coordinates, verified entrance, and walking path data are not yet recorded.',
+  },
+  {
+    id: 'pending-footpaths',
+    title: 'Vinayaka Temple & G Foyer Walking Paths',
+    category: 'Walking Paths',
+    status: 'Field Survey Pending',
+    description:
+      'Both locations are viewable (and G Foyer has a stitched panorama), but verified outdoor footpath traces are pending on-site GPS collection.',
+  },
+  {
+    id: 'additional-floor-plans',
+    title: 'Additional Block Floor Plans',
+    category: 'Indoor Maps',
+    status: 'Planned',
+    description:
+      'Main Block Floors 1–4 are live with 106 clickable hotspots. Floor plans for Dharithri Block and other buildings can be added when official boards are available.',
+  },
+];

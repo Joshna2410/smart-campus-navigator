@@ -1,0 +1,15 @@
+# Optional production base URL used when generating campus QR codes.
+# Example: https://viit-campus-navigator.example.com
+# Leave unset to fall back to the deployed window.location.origin (never permanently hardcode localhost).
+VITE_PUBLIC_APP_URL=
+
+# Optional DEMO admin credentials for hackathon prototype (/admin/login).
+# Frontend-only auth is NOT production-secure — replace with backend auth before public deployment.
+VITE_ADMIN_USERNAME=
+VITE_ADMIN_PASSWORD=
+
+# Google Maps Platform API key for live interactive "Explore VIIT in 360°" Street View panoramas.
+# Enable: "Maps JavaScript API" in Google Cloud Console.
+# Restrict by HTTP referrer (e.g. http://localhost:*/* and https://your-domain.com/*).
+# Never commit your real API key to source control — put it in .env locally or your host's env settings.
+VITE_GOOGLE_MAPS_API_KEY=PASTE_YOUR_REAL_KEY_HERE

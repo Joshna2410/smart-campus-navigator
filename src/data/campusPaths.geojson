@@ -1,0 +1,10 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "campus": "Vignan's Institute of Information Technology (VIIT), Duvvada, Visakhapatnam",
+    "lastUpdated": "2026-12-26",
+    "status": "awaiting-osm-and-field-gps-survey",
+    "instructions": "Add verified pedestrian LineString segments captured via phone GPS or exported from OpenStreetMap (highway=footway/path) in [longitude, latitude] order. Set properties.verified = true ONLY after confirming on site that the path avoids buildings and restricted areas."
+  },
+  "features": []
+}
