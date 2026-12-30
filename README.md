@@ -1,3 +1,8 @@
+## 🌐 Live Demo
+
+**[Visit 360° Smart Campus Navigator](https://smart-campus-navigator-5f4zgz2f2-joshna2410.vercel.app/)**
+
+Explore the deployed application here.
 # 360° Smart Campus Navigator
 
 An interactive web-based campus navigation system that helps students, visitors, and staff explore campus locations, find buildings, and navigate between places easily.
